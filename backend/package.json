@@ -1,0 +1,19 @@
+{
+  "name": "mern-stack-tutorial-backend",
+  "version": "1.0.0",
+  "description": "Express backend API for the Workout Buddy MERN stack application.",
+  "author": "Christine Fürst",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
