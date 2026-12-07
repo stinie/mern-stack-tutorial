@@ -26,3 +26,13 @@ June 22, 2022 · 15:30
 https://www.youtube.com/watch?v=8DploTqLstE
 
 Setting up the Express backend, configuring environment variables, creating a first API route, introducing middleware and testing requests with Postman.
+
+### 03 — Express Router & API Routes
+
+June 16, 2022 · 13:37
+
+https://www.youtube.com/watch?v=Ll6knx7sFis
+
+Organising API routes with Express Router, setting up CRUD endpoints, introducing JSON middleware and testing requests with Postman.
+
+**Learning note:** As I had already worked with the Postman app, I took this opportunity to explore API testing from the command line using both Postman CLI and `curl`.
