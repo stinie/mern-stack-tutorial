@@ -48,8 +48,14 @@ const createWorkout = async (req, res) => {
 const deleteWorkout = async (req, res) => {
   const { id } = req.params;
 
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(404).json({ error: 'Invalid workout ID' });
+  }
+
   try {
-    const workout = await Workout.findByIdAndDelete(id);
+    // We could also use findByIdAndDelete(id),
+    // but I chose to follow the tutorial's approach.
+    const workout = await Workout.findOneAndDelete({ _id: id });
     if (!workout) {
       return res.status(404).json({ error: 'Workout not found' });
     }
@@ -64,8 +70,15 @@ const updateWorkout = async (req, res) => {
   const { id } = req.params;
   const updatedWorkout = req.body;
 
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(404).json({ error: 'Invalid workout ID' });
+  }
+
   try {
-    const workout = await Workout.findByIdAndUpdate(id, updatedWorkout, { new: true });
+    // We could also use findByIdAndUpdate(),
+    // but I chose to follow the tutorial's approach.
+    // Return the updated document instead of the original document.
+    const workout = await Workout.findOneAndUpdate({ _id: id }, updatedWorkout, { returnDocument: "after" });
     if (!workout) {
       return res.status(404).json({ error: 'Workout not found' });
     }

@@ -62,3 +62,13 @@ https://www.youtube.com/watch?v=oEHHjs1UVXQ
 Separating controller logic from API routes, implementing functions to create and retrieve workouts, sorting documents by creation date and validating MongoDB ObjectIds.
 
 **Learning note:** Although Part 1 covers only creating and retrieving workouts, I wanted to explore all five controller functions myself, including deleting and updating workouts, before continuing with Part 2.
+
+### 07 — Controllers (Part 2)
+
+June 22, 2022 · 9:04
+
+https://www.youtube.com/watch?v=MwiyQsWSlc0
+
+Implementing controllers for deleting and updating workouts, validating MongoDB ObjectIds, handling partial updates and testing the remaining CRUD endpoints with Postman.
+
+**Learning note:** I prefer receiving the updated document rather than the original document after an update. I therefore chose to use `returnDocument: "after"`, so I can immediately see the result of my changes in the API response.
