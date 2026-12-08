@@ -1,4 +1,5 @@
 const express = require('express');
+const Workout = require('../models/WorkoutModel');
 const router = express.Router();
 
 
@@ -14,9 +15,15 @@ router.get('/:id', (req, res) => {
 });
 
 // POST a new workout
-router.post('/', (req, res) => {
-  const newWorkout = req.body;
-  res.json({ message: 'POST a new workout', workout: newWorkout });
+router.post("/", async (req, res) => {
+  const { title, load, reps } = req.body;
+
+  try {
+    const workout = await Workout.create({ title, load, reps });
+    res.status(200).json(workout);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
 });
 
 // Delete a workout by ID
@@ -26,7 +33,7 @@ router.delete('/:id', (req, res) => {
 });
 
 // PATCH (update) a workout by ID
-router.patch ('/:id', (req, res) => {
+router.patch('/:id', (req, res) => {
   const workoutId = req.params.id;
   const updatedWorkout = req.body;
   res.json({ message: `PATCH (update) workout with ID: ${workoutId}`, workout: updatedWorkout });

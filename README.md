@@ -21,7 +21,7 @@ An introduction to MongoDB, Express, React and Node.js, and how they work togeth
 
 ### 02 — Express App Setup
 
-June 22, 2022 · 15:30
+June 15, 2022 · 15:30
 
 https://www.youtube.com/watch?v=8DploTqLstE
 
@@ -44,3 +44,11 @@ June 17, 2022 · 8:48
 https://www.youtube.com/watch?v=s0anSjEeua8
 
 Setting up a MongoDB Atlas database, introducing Mongoose, configuring the database connection through environment variables and starting the Express server only after a successful database connection.
+
+### 05 — Models & Schemas
+
+June 20, 2022 · 12:42
+
+https://www.youtube.com/watch?v=O8IipcpTmYU
+
+Defining Mongoose schemas and models, configuring required fields and automatic timestamps, creating workout documents and testing schema validation.
