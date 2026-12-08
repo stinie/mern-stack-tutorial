@@ -92,3 +92,19 @@ Setting up the React frontend, configuring React Router, creating the Home page 
 - Configuring Prettier to retain semicolons while becoming familiar with single quotes.
 - Revisiting why Vite expects `.jsx` rather than `.js` for files containing JSX.
 - Revisiting client-side navigation with `Link` and why components using it must be inside `BrowserRouter`.
+
+
+### 09 — Fetching Data from the API
+
+June 24, 2022 · 14:07
+
+https://www.youtube.com/watch?v=MEab_a19ZGk
+
+Fetching workout data from the backend API using `useEffect` and `useState`, understanding cross-origin requests, and displaying workouts through a reusable WorkoutDetails component.
+
+**Learning notes:**
+
+- Reinforcing my understanding of `useEffect` and the empty dependency array.
+- Revisiting short-circuit evaluation (`&&`) to prevent iterating over data before it is available.
+- Understanding CORS (Cross-Origin Resource Sharing) and how the Vite development proxy avoids cross-origin requests during development.
+- Understanding how the proxy forwards requests matching the `/api` prefix while preserving the full request path.

@@ -11,6 +11,8 @@ export default defineConfig({
     // Use port 3000 to match the tutorial's frontend port.
     port: 3000,
     strictPort: true,
+    // Unlike Create React App, which configures the proxy in package.json,
+    // Vite configures the development proxy here in vite.config.js.
     proxy: {
       '/api': 'http://localhost:4000',
     },
