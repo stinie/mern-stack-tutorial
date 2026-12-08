@@ -52,3 +52,13 @@ June 20, 2022 · 12:42
 https://www.youtube.com/watch?v=O8IipcpTmYU
 
 Defining Mongoose schemas and models, configuring required fields and automatic timestamps, creating workout documents and testing schema validation.
+
+### 06 — Controllers (Part 1)
+
+June 21, 2022 · 14:31
+
+https://www.youtube.com/watch?v=oEHHjs1UVXQ
+
+Separating controller logic from API routes, implementing functions to create and retrieve workouts, sorting documents by creation date and validating MongoDB ObjectIds.
+
+**Learning note:** Although Part 1 covers only creating and retrieving workouts, I wanted to explore all five controller functions myself, including deleting and updating workouts, before continuing with Part 2.

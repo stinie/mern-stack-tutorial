@@ -1,42 +1,27 @@
 const express = require('express');
-const Workout = require('../models/WorkoutModel');
+const {
+  getWorkouts,
+  getWorkout,
+  createWorkout,
+  deleteWorkout,
+  updateWorkout
+} = require('../controllers/workoutController');
 const router = express.Router();
 
 
 // GET all workouts
-router.get('/', (req, res) => {
-  res.json({ message: 'GET all workouts' });
-});
+router.get('/', getWorkouts);
 
 // GET a specific workout by ID
-router.get('/:id', (req, res) => {
-  const workoutId = req.params.id;
-  res.json({ message: `GET workout with ID: ${workoutId}` });
-});
+router.get('/:id', getWorkout);
 
 // POST a new workout
-router.post("/", async (req, res) => {
-  const { title, load, reps } = req.body;
-
-  try {
-    const workout = await Workout.create({ title, load, reps });
-    res.status(200).json(workout);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
+router.post("/", createWorkout);
 
 // Delete a workout by ID
-router.delete('/:id', (req, res) => {
-  const workoutId = req.params.id;
-  res.json({ message: `DELETE workout with ID: ${workoutId}` });
-});
+router.delete('/:id', deleteWorkout);
 
 // PATCH (update) a workout by ID
-router.patch('/:id', (req, res) => {
-  const workoutId = req.params.id;
-  const updatedWorkout = req.body;
-  res.json({ message: `PATCH (update) workout with ID: ${workoutId}`, workout: updatedWorkout });
-});
+router.patch('/:id', updateWorkout);
 
 module.exports = router;
