@@ -72,3 +72,23 @@ https://www.youtube.com/watch?v=MwiyQsWSlc0
 Implementing controllers for deleting and updating workouts, validating MongoDB ObjectIds, handling partial updates and testing the remaining CRUD endpoints with Postman.
 
 **Learning note:** I prefer receiving the updated document rather than the original document after an update. I therefore chose to use `returnDocument: "after"`, so I can immediately see the result of my changes in the API response.
+
+
+## Frontend React Application
+
+### 08 — Making a React App
+
+June 23, 2022 · 9:46
+
+https://www.youtube.com/watch?v=bx4nk7kBS10
+
+Setting up the React frontend, configuring React Router, creating the Home page and a reusable Navbar component, and applying base styles.
+
+**Learning notes:**
+
+- Using Vite instead of Create React App.
+- Configuring the API proxy in `vite.config.js` and setting the frontend port to 3000 to match the tutorial.
+- Using `react-router` instead of `react-router-dom`.
+- Configuring Prettier to retain semicolons while becoming familiar with single quotes.
+- Revisiting why Vite expects `.jsx` rather than `.js` for files containing JSX.
+- Revisiting client-side navigation with `Link` and why components using it must be inside `BrowserRouter`.
