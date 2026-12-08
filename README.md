@@ -108,3 +108,11 @@ Fetching workout data from the backend API using `useEffect` and `useState`, und
 - Revisiting short-circuit evaluation (`&&`) to prevent iterating over data before it is available.
 - Understanding CORS (Cross-Origin Resource Sharing) and how the Vite development proxy avoids cross-origin requests during development.
 - Understanding how the proxy forwards requests matching the `/api` prefix while preserving the full request path.
+
+### 10 — New Workout Form
+
+June 27, 2022 · 15:53
+
+https://www.youtube.com/watch?v=tRmeik-IpUQ
+
+Creating a controlled React form, submitting workout data to the API using POST requests, handling error responses and resetting the form after successful submission.
