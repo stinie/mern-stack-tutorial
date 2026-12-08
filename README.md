@@ -36,3 +36,11 @@ https://www.youtube.com/watch?v=Ll6knx7sFis
 Organising API routes with Express Router, setting up CRUD endpoints, introducing JSON middleware and testing requests with Postman.
 
 **Learning note:** As I had already worked with the Postman app, I took this opportunity to explore API testing from the command line using both Postman CLI and `curl`.
+
+### 04 — MongoDB Atlas & Mongoose
+
+June 17, 2022 · 8:48
+
+https://www.youtube.com/watch?v=s0anSjEeua8
+
+Setting up a MongoDB Atlas database, introducing Mongoose, configuring the database connection through environment variables and starting the Express server only after a successful database connection.
