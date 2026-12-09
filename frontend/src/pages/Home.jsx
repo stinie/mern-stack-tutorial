@@ -9,7 +9,7 @@ import WorkoutDetails from '../components/WorkoutDetails';
 import WorkoutForm from '../components/WorkoutForm';
 
 const Home = () => {
-  const { workouts, dispatch } = useWorkoutsContext(); // Custom hook to access the workouts context.
+  const { workouts, workoutDispatch } = useWorkoutsContext(); // Custom hook to access the workouts context.
 
   useEffect(() => {
     // Fetch data or perform any side effects here
@@ -19,7 +19,7 @@ const Home = () => {
       const response = await fetch('/api/workouts');
       const json = await response.json();
       if (response.ok) {
-        dispatch({ type: 'SET_WORKOUTS', payload: json });
+        workoutDispatch({ type: 'SET_WORKOUTS', payload: json });
       }
     };
     fetchWorkouts();

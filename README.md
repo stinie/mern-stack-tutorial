@@ -141,3 +141,29 @@ This lesson introduces several concepts at once: keeping frontend state in sync 
 Although the implementation works, I don't yet fully understand how these concepts relate to each other or why this particular architecture was chosen over a simpler alternative.
 
 I would have appreciated a clearer distinction between the problems being solved and the reasons for choosing each solution.
+
+### 12 — Deleting Data
+
+June 29, 2022 · 6:30
+
+https://www.youtube.com/watch?v=TcWmmJUG5K4
+
+Implementing workout deletion through the API and updating the shared workout state using the `DELETE_WORKOUT` action and the `filter()` method.
+
+**Learning notes:**
+
+- Revisiting `useReducer` and understanding that React calls the reducer function when an action is dispatched.
+- Using more descriptive names (`workoutState` and `workoutDispatch`) to make the connections between the reducer, Context Provider and consuming components easier to follow.
+- Renaming the reducer parameters to `currentWorkoutState` and `workoutAction` to make the origin and flow of data more explicit.
+- Reinforcing my understanding of action types, payloads and immutable state updates using `filter()`.
+- Debugging a mismatch between the backend response and the data expected by the frontend reducer.
+
+**💡 A discovery — The action payload**
+
+While implementing workout deletion, I discovered that the workout was successfully deleted from the database but remained visible in the frontend until I refreshed the page.
+
+I traced the problem back to Lesson 07. Unlike the tutorial, my backend returns a success message rather than the deleted workout document.
+
+The reducer expects an `_id` in the action payload, which my API response does not contain. Instead of changing the backend, I chose to pass the workout ID directly from the existing `workout` prop.
+
+This helped me understand that the action payload does not have to be the API response. I can decide what data to pass based on what the reducer actually needs.

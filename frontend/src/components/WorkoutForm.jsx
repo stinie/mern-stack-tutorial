@@ -5,8 +5,8 @@ import { useState } from 'react';
 import useWorkoutsContext from '../hooks/useWorkoutsContext';
 
 const WorkoutForm = ({ workout }) => {
-  // Get dispatch from our custom context hook to update the shared workout state.
-  const { dispatch } = useWorkoutsContext();
+  // Get workoutDispatch from my custom context hook to update the shared workout state.
+  const { workoutDispatch } = useWorkoutsContext();
   const [title, setTitle] = useState('');
   const [load, setLoad] = useState('');
   const [reps, setReps] = useState('');
@@ -36,7 +36,7 @@ const WorkoutForm = ({ workout }) => {
       console.log('New workout added:', json);
        // Update the shared workout state with the newly created document
       // so the UI stays in sync with the database without refetching.  
-      dispatch({ type: 'CREATE_WORKOUT', payload: json });
+      workoutDispatch({ type: 'CREATE_WORKOUT', payload: json });
     }
   };
 
