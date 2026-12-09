@@ -9,6 +9,81 @@ My goal is to bring together what I have learned about backend and frontend deve
 
 ---
 
+## Getting Started
+
+### Prerequisites
+
+- Node.js 22.22.0 or newer, with npm
+- Git
+- A MongoDB Atlas cluster with a database user and IP access configured
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/stinie/mern-stack-tutorial.git
+cd mern-stack-tutorial
+```
+
+Install the backend and frontend dependencies:
+
+```bash
+cd backend
+npm ci
+cd ../frontend
+npm ci
+cd ..
+```
+
+### Backend Configuration
+
+From the repository root, copy the environment template:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Configure `backend/.env` with your MongoDB Atlas connection details:
+
+```dotenv
+PORT=4000
+MONGO_URI=mongodb+srv://<db_username>:<db_password>@<cluster_address>/<database_name>?retryWrites=true&w=majority
+```
+
+Replace the placeholders with your own database credentials and connection details.
+
+Keep port `4000` to match the Vite development proxy.
+
+For more information, see the [MongoDB Atlas connection documentation](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/).
+
+### Running the Backend
+
+From the repository root:
+
+```bash
+cd backend
+npm run dev
+```
+
+The backend starts at http://localhost:4000 after successfully connecting to MongoDB.
+
+The workout API is available at http://localhost:4000/api/workouts.
+
+### Running the Frontend
+
+Open a second terminal and, from the repository root, run:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+Keep both terminals running. Vite forwards requests beginning with `/api` to the backend on port `4000`, preserving the full request path.
+
+
 ## Introduction & Backend API
 
 ### 01 — What is the MERN Stack?
@@ -73,7 +148,6 @@ Implementing controllers for deleting and updating workouts, validating MongoDB 
 
 **Learning note:** I prefer receiving the updated document rather than the original document after an update. I therefore chose to use `returnDocument: "after"`, so I can immediately see the result of my changes in the API response.
 
-
 ## Frontend React Application
 
 ### 08 — Making a React App
@@ -92,7 +166,6 @@ Setting up the React frontend, configuring React Router, creating the Home page 
 - Configuring Prettier to retain semicolons while becoming familiar with single quotes.
 - Revisiting why Vite expects `.jsx` rather than `.js` for files containing JSX.
 - Revisiting client-side navigation with `Link` and why components using it must be inside `BrowserRouter`.
-
 
 ### 09 — Fetching Data from the API
 
@@ -177,3 +250,29 @@ https://www.youtube.com/watch?v=AWFwioQdjrg
 Implementing backend validation for required fields, returning user-friendly error responses and using local React state to conditionally highlight incomplete form fields.
 
 **Learning note:** While revisiting the backend controller, I took the opportunity to document my discovery from Lesson 12, connecting the DELETE API response to the frontend action payload. I also added a note about the potential limitation of falsy checks when validating numeric fields.
+
+### 14 — Finishing Touches
+
+July 1, 2022 · 7:52
+
+https://www.youtube.com/watch?v=Hwsj5iS-rA0
+
+Adding Material Icons, formatting workout timestamps using `date-fns` and resolving the `useEffect` dependency warning.
+
+**Learning notes:**
+
+- Discovering Google Material Symbols and how to integrate them through an external stylesheet.
+- Exploring the `date-fns` library for human-readable date and time formatting.
+- Reinforcing my understanding of the `useEffect` dependency array and the stable identity of the dispatch function returned by `useReducer`.
+- Discovering how a project-level `.prettierrc` configuration helps maintain a consistent coding style across the project.
+- Intentionally separating global styles (`index.css`) from application-specific styles (`App.css`), unlike the tutorial, for a clearer separation of responsibilities.
+
+**💡 A discovery — The database name**
+
+While preparing the installation instructions, I discovered that the MongoDB cluster name and the database name are two separate things.
+
+The cluster name is part of the cluster address, whereas the database name is specified after the forward slash in the connection URI.
+
+I had not explicitly specified a database name in my original connection string. I took this opportunity to make the database name explicit and align the structure of my `.env` and `.env.example` files with the installation instructions in this README.
+
+After making the change, I verified that the application still works.

@@ -3,6 +3,9 @@
 // so this import does not require curly braces.
 import useWorkoutsContext from '../hooks/useWorkoutsContext';
 
+// date-fns is a library for manipulating and formatting dates in JavaScript.
+import formatDistanceToNow from 'date-fns/formatDistanceToNow';
+
 const WorkoutDetails = ({ workout }) => {
   const { workoutDispatch } = useWorkoutsContext();
 
@@ -38,7 +41,7 @@ const WorkoutDetails = ({ workout }) => {
         <strong>Reps: </strong>
         {workout.reps}
       </p>
-      <p>{new Date(workout.createdAt).toLocaleString()}</p>
+      <p>{formatDistanceToNow(new Date(workout.createdAt), { addSuffix: true })}</p>
       <span className="material-symbols-outlined" onClick={handleDelete}>
         delete
       </span>

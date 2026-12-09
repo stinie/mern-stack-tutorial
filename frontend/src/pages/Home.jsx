@@ -23,7 +23,11 @@ const Home = () => {
       }
     };
     fetchWorkouts();
-  }, []); // Empty dependency array: run on mount, not on re-renders.
+  }, [workoutDispatch]);
+  // Include workoutDispatch because it is used inside useEffect.
+  // React guarantees that the dispatch function from useReducer has
+  // a stable identity, so ordinary re-renders will not trigger a refetch.
+  // StrictMode runs an extra effect setup/cleanup cycle in development.
 
   return (
     <div className="home">
