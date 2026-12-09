@@ -11,6 +11,7 @@ const WorkoutForm = ({ workout }) => {
   const [load, setLoad] = useState('');
   const [reps, setReps] = useState('');
   const [error, setError] = useState(null);
+  const [emptyFields, setEmptyFields] = useState([]);
 
   const handleSubmit = async (e) => {
     // Prevent the default form submission behavior
@@ -26,6 +27,7 @@ const WorkoutForm = ({ workout }) => {
 
     if (!response.ok) {
       setError(json.error);
+      setEmptyFields(json.emptyFields || []);
     }
     if (response.ok) {
       // Reset form fields
@@ -33,6 +35,7 @@ const WorkoutForm = ({ workout }) => {
       setLoad('');
       setReps('');
       setError(null);
+      setEmptyFields([]);
       console.log('New workout added:', json);
        // Update the shared workout state with the newly created document
       // so the UI stays in sync with the database without refetching.  
@@ -49,6 +52,7 @@ const WorkoutForm = ({ workout }) => {
         type="text"
         onChange={(e) => setTitle(e.target.value)}
         value={title}
+        className={emptyFields.includes('title') ? 'error' : ''}
       />
 
       <label>Load (in kg):</label>
@@ -56,6 +60,7 @@ const WorkoutForm = ({ workout }) => {
         type="number"
         onChange={(e) => setLoad(e.target.value)}
         value={load}
+        className={emptyFields.includes('load') ? 'error' : ''}
       />
 
       <label>Reps:</label>
@@ -63,6 +68,7 @@ const WorkoutForm = ({ workout }) => {
         type="number"
         onChange={(e) => setReps(e.target.value)}
         value={reps}
+        className={emptyFields.includes('reps') ? 'error' : ''}
       />
 
       <button>Add Workout</button>

@@ -167,3 +167,13 @@ I traced the problem back to Lesson 07. Unlike the tutorial, my backend returns 
 The reducer expects an `_id` in the action payload, which my API response does not contain. Instead of changing the backend, I chose to pass the workout ID directly from the existing `workout` prop.
 
 This helped me understand that the action payload does not have to be the API response. I can decide what data to pass based on what the reducer actually needs.
+
+### 13 — Handling Error Responses
+
+July 1, 2022 · 8:24
+
+https://www.youtube.com/watch?v=AWFwioQdjrg
+
+Implementing backend validation for required fields, returning user-friendly error responses and using local React state to conditionally highlight incomplete form fields.
+
+**Learning note:** While revisiting the backend controller, I took the opportunity to document my discovery from Lesson 12, connecting the DELETE API response to the frontend action payload. I also added a note about the potential limitation of falsy checks when validating numeric fields.
