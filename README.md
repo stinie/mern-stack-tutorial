@@ -116,3 +116,28 @@ June 27, 2022 · 15:53
 https://www.youtube.com/watch?v=tRmeik-IpUQ
 
 Creating a controlled React form, submitting workout data to the API using POST requests, handling error responses and resetting the form after successful submission.
+
+### 11 — Adding React Context
+
+June 28, 2022 · 26:30
+
+https://www.youtube.com/watch?v=NKsVV7wJcDM
+
+Managing shared workout state with React Context and `useReducer`, creating a custom context hook and dispatching actions to keep the UI in sync with the database without refetching data.
+
+**Learning notes:**
+
+- Reinforcing my understanding of named and default exports.
+- Choosing to group exports at the end of each file for a clearer overview, rather than exporting declarations individually.
+- Revisiting React Context and understanding how it helps avoid prop drilling.
+- Exploring the relationship between Context, `useReducer`, `dispatch` and custom hooks.
+- Recognising that keeping frontend state in sync with the database and sharing state between components are two separate concerns.
+- Discovering that React Context is an architectural choice rather than a requirement for keeping the UI up to date.
+
+**💡 Still waiting for the aha moment**
+
+This lesson introduces several concepts at once: keeping frontend state in sync with the database, React Context, `useReducer` and custom hooks.
+
+Although the implementation works, I don't yet fully understand how these concepts relate to each other or why this particular architecture was chosen over a simpler alternative.
+
+I would have appreciated a clearer distinction between the problems being solved and the reasons for choosing each solution.

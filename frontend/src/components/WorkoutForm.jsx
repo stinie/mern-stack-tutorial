@@ -1,6 +1,12 @@
 import { useState } from 'react';
+// The tutorial uses a named export for the custom hook.
+// I use a default export in useWorkoutsContext.jsx,
+// so this import does not require curly braces.
+import useWorkoutsContext from '../hooks/useWorkoutsContext';
 
 const WorkoutForm = ({ workout }) => {
+  // Get dispatch from our custom context hook to update the shared workout state.
+  const { dispatch } = useWorkoutsContext();
   const [title, setTitle] = useState('');
   const [load, setLoad] = useState('');
   const [reps, setReps] = useState('');
@@ -22,12 +28,15 @@ const WorkoutForm = ({ workout }) => {
       setError(json.error);
     }
     if (response.ok) {
-      setError(null);
-      console.log('New workout added:', json);
       // Reset form fields
       setTitle('');
       setLoad('');
       setReps('');
+      setError(null);
+      console.log('New workout added:', json);
+       // Update the shared workout state with the newly created document
+      // so the UI stays in sync with the database without refetching.  
+      dispatch({ type: 'CREATE_WORKOUT', payload: json });
     }
   };
 
